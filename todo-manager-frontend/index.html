@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>任务管理器</title>
+</head>
+<body>
+    <div id="app">
+        <h1>📝 我的任务</h1>
+        <ul>
+            <li v-for="todo in todos" :key="todo.id">
+                <span :class="{ done: todo.done }">{{ todo.title }}</span>
+                <span v-if="todo.done">✅</span>
+                <span v-else>⬜</span>
+            </li>
+        </ul>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return { todos: [] }
+            },
+            methods: {
+                async fetchTodos() {
+                    const res = await fetch('http://127.0.0.1:5000/api/todos')
+                    this.todos = await res.json()
+                }
+            },
+            mounted() {
+                this.fetchTodos()
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+</html>
