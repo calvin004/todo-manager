@@ -42,5 +42,20 @@ def add_todo():
     db.session.commit()
     return jsonify(new_todo.to_dict())
 
+# 切换任务完成状态
+@app.route('/api/todos/<int:todo_id>', methods=['PUT'])
+def toggle_todo(todo_id):
+    todo = Todo.query.get_or_404(todo_id)
+    todo.done = not todo.done
+    db.session.commit()
+    return jsonify(todo.to_dict())
+
+# 删除任务
+@app.route('/api/todos/<int:todo_id>', methods=['DELETE'])
+def delete_todo(todo_id):
+    todo = Todo.query.get_or_404(todo_id)
+    db.session.delete(todo)
+    db.session.commit()
+    return jsonify({'message': '删除成功'})
 if __name__ == '__main__':
     app.run(debug=True)
